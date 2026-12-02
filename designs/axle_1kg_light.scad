@@ -6,13 +6,20 @@ $fn=160;
 // --- Parameters ---
 outer = 55.6;        // mm, diámetro exterior (Creality)
 bearing = 22.5;      // mm, alojamiento 608 (22mm + 0.5mm tolerancia)
-width = 70;          // mm, largo total
 bearing_depth = 7.5; // mm, profundidad rodamiento
 eje = 8.2;           // mm, paso eje (agujero varilla M8)
 
+// Retaining pins ("pasadores") on both sides
+pin_zone = 6;        // mm, solid extension per side for the retaining pin
+pin_hole = 5.0;      // mm, transverse hole for printed pin
+pin_shaft = 4.6;     // mm, pin shaft (0.4 clearance)
+pin_z = bearing_depth + pin_zone/2; // mm, hole center from each face (=10.5)
+
+width = 70 + 2*pin_zone; // mm, 70 spool span + solid pin zones (82 total)
+
 // Tubo central (pared fina; sin anillo de refuerzo interior)
 wall = 2.0;                  // mm, espesor de pared del medio
-mid_len = width - 2*bearing_depth - 3; // mm, largo del tubo (52: deja 1.5mm a cada bolsillo)
+mid_len = width - 2*bearing_depth - 3 - 2*pin_zone; // mm, stays 52: tube void must NOT extend into the solid pin zones
 
 // Ranuras exteriores tangentes (paralelas al eje)
 lightening_holes = 6;   // número de ranuras
@@ -44,6 +51,14 @@ difference() {
   // Paso eje
   translate([0,0,-1])
     cylinder(h=width+2, d=eje);
+
+  // Agujeros transversales del pasador (en las zonas sólidas de los extremos)
+  translate([-(outer/2+1), 0, pin_z])
+    rotate([0,90,0])
+      cylinder(h=outer+2, d=pin_hole);
+  translate([-(outer/2+1), 0, width-pin_z])
+    rotate([0,90,0])
+      cylinder(h=outer+2, d=pin_hole);
 
   // Tubo central: vacía el medio dejando pared fina
   translate([0,0,width/2])
