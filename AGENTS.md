@@ -39,6 +39,19 @@ STL naming: lowercase with underscores; parametric variants append the override 
 - 2021-09 lesson: a chamfer floor previously sealed both pockets; the fix pierces the
   chamfer by extending the pocket cylinders 0.02 mm past the face (z=−0.02 / z=width+0.02).
 
+### Rod lock in the integrated support (must not regress)
+
+- A horizontal M3 screw at the rod centerline **cams the rod up and out** of the open-top
+  U-slot; flat metal-on-metal contact also slips under spool load. The lock bore must enter
+  the block face **above** the rod center (`lock_rise = 7 mm`, angle ≈26.6°) and aim at the
+  rod center, so the tip presses the rod **down** into the semicircular seat.
+- Hardware: **M3x12 cone-point set screw (DIN 914) + captured M3 nut** per support (use one
+  face; the other is a spare). Face-to-rod distance ≈11.65 mm, so a flush nut gives ≈0.35 mm
+  of bite. A center-punch dimple in the rod at each seat is optional but makes it positive.
+- Both faces carry the mirrored angled pocket; the bore must open into the slot so the tip
+  reaches the rod. Verify both angled passages and hex pockets in the STL, plus unchanged
+  seat height (106.15 bottom / 110.4 center) and 179.000 mm bore spacing.
+
 ### Lightening philosophy (the important one)
 
 - **Printed weight at 15–20 % infill ≈ CAD volume × 1.24 × ~0.30.** Removing *interior*
