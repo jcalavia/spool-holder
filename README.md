@@ -11,7 +11,8 @@ This repo generates the axle, clamps, crosspiece, and triangular support for a r
 | Part | File | Notes |
 |------|------|-------|
 | Axle (1 kg) | `designs/axle.scad` | Parametric; `width=76` for 1 kg spools |
-| Axle (1 kg light) | `designs/axle_1kg_light.scad` | Thin-tube middle — prints as walls, **~35 g** at 15–20 % infill. **Print standing on end** (bearing face down) |
+| Axle (1 kg light) | `designs/axle_1kg_light.scad` | Thin-tube middle + solid pin zones (82 mm total, CAD 77,040 mm³) — prints as walls. **Print standing on end** (bearing face down) |
+| Axle pin (pasador) | `designs/axle_pin.scad` | 4.6 mm shaft + head for the 5.0 mm axle holes (0.4 clearance). Print lying flat, no supports. Two per light axle, friction fit; scale shaft ±1 % in slicer if loose/tight |
 | Axle (1 kg light v2) | `designs/axle_1kg_light_v2.scad` | Earlier lightened variant (~54 g printed); kept as reference |
 | Axle (200 g) | `designs/axle.scad` | Parametric; `width=48` for 200 g spools |
 | Axle test piece | `designs/axle_test.scad` | Minimal print to verify 608ZZ fit |

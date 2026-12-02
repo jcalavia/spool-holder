@@ -72,6 +72,18 @@ STL naming: lowercase with underscores; parametric variants append the override 
 - The old internal `refuerzo` ring was removed from the light axle: it floated inside the
   tube void and contributed nothing structural.
 
+### Axle retaining pins (pasadores — must not regress)
+
+- The 1 kg light axle is 82 mm total: 70 mm spool span + 6 mm solid `pin_zone` per
+  side. Each zone carries a transverse 5.0 mm hole (`pin_z = 10.5` from the face)
+  for the printed pin (`axle_pin.scad`: 4.6 mm shaft + head, 0.4 clearance).
+- The tube void (`mid_len`) must NEVER extend into the pin zones:
+  `mid_len = width − 2×bearing_depth − 3 − 2×pin_zone` (stays 52). The 0.5 mm wall
+  between each hole and its bearing pocket is per spec — do not move holes toward
+  the pockets to "strengthen" it; move `pin_zone` instead.
+- Verification additions: hole-presence scan (hole-wall vertices near both pin
+  planes, well above zero) plus the unchanged pocket-ring check (≈ 11.25, never 0).
+
 ### Verification before committing geometry changes
 
 1. Render the STL: `make stl/<target>.stl`.
