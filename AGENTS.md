@@ -81,6 +81,10 @@ STL naming: lowercase with underscores; parametric variants append the override 
   `mid_len = width − 2×bearing_depth − 3 − 2×pin_zone` (stays 52). The 0.5 mm wall
   between each hole and its bearing pocket is per spec — do not move holes toward
   the pockets to "strengthen" it; move `pin_zone` instead.
+- Holes are offset `pin_off = 12` in Y (chord, NOT centered): a centered hole
+  crosses the 8.2 bore where the steel M8 rod sits. Hole edge nearest the axis is
+  9.5 mm > bore 4.1 mm. `axle_pin.scad` derives its shaft from the same offset
+  (`span = 2×sqrt(27.8² − 12²)`); keep both `pin_off` values in sync.
 - Verification additions: hole-presence scan (hole-wall vertices near both pin
   planes, well above zero) plus the unchanged pocket-ring check (≈ 11.25, never 0).
 

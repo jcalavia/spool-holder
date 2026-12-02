@@ -14,6 +14,7 @@ pin_zone = 6;        // mm, solid extension per side for the retaining pin
 pin_hole = 5.0;      // mm, transverse hole for printed pin
 pin_shaft = 4.6;     // mm, pin shaft (0.4 clearance)
 pin_z = bearing_depth + pin_zone/2; // mm, hole center from each face (=10.5)
+pin_off = 12;        // mm, Y offset of pin holes: chord clears the M8 bore (hole edge 9.5 > bore 4.1)
 
 width = 70 + 2*pin_zone; // mm, 70 spool span + solid pin zones (82 total)
 
@@ -52,11 +53,12 @@ difference() {
   translate([0,0,-1])
     cylinder(h=width+2, d=eje);
 
-  // Agujeros transversales del pasador (en las zonas sólidas de los extremos)
-  translate([-(outer/2+1), 0, pin_z])
+  // Agujeros transversales del pasador (en las zonas sólidas de los extremos).
+  // Desplazados a una cuerda en Y para no cruzar el paso del eje M8 (eje = 8.2).
+  translate([-(outer/2+1), pin_off, pin_z])
     rotate([0,90,0])
       cylinder(h=outer+2, d=pin_hole);
-  translate([-(outer/2+1), 0, width-pin_z])
+  translate([-(outer/2+1), pin_off, width-pin_z])
     rotate([0,90,0])
       cylinder(h=outer+2, d=pin_hole);
 

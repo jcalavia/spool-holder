@@ -4,8 +4,10 @@
 $fn=160;
 
 // --- Parameters ---
+pin_off = 12;          // mm, MUST match axle pin_off
+span = 2*sqrt((55.6/2)^2 - pin_off^2); // mm, chord length (~50.2)
 shaft = 4.6;           // mm, pin shaft diameter (must stay < axle pin_hole 5.0)
-shaft_len = 55.6 + 10; // mm, shaft length: axle OD + 10 mm to pass through and out
+shaft_len = span + 10; // mm, shaft length: chord span + ~5 mm protrudes per side
 head_d = 10;           // mm, head diameter (stops the pin against the axle face)
 head_h = 3;            // mm, head height
 tip_len = 2;           // mm, tip chamfer length
