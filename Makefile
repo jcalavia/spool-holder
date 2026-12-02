@@ -23,12 +23,17 @@ STLS += \
 	$(STL_DIR)/axle_1kg_light_v2.stl \
 	$(STL_DIR)/axle_test.stl
 
-# Parametric variants from designs/clamp.scad / designs/triangle.scad
+# Parametric variants from designs/triangle.scad / designs/clamp.scad
 STLS += \
 	$(STL_DIR)/clamp_izquierda.stl \
 	$(STL_DIR)/clamp_derecha.stl \
 	$(STL_DIR)/triangle_8.2.stl \
 	$(STL_DIR)/triangle_8.5.stl
+
+# Integrated one-piece support (triangle + two clamps, open-top U-slot,
+# M3 rod-lock both sides). Single variant: print twice.
+STLS += \
+	$(STL_DIR)/triangle_clamp.stl
 
 .PHONY: all clean
 
@@ -69,6 +74,10 @@ $(STL_DIR)/triangle_8.2.stl: designs/triangle.scad
 $(STL_DIR)/triangle_8.5.stl: designs/triangle.scad
 	@mkdir -p $(STL_DIR)
 	$(OPENSCAD) -o "$@" -D 'lado="libre"' "$<"
+
+$(STL_DIR)/triangle_clamp.stl: designs/triangle_clamp.scad
+	@mkdir -p $(STL_DIR)
+	$(OPENSCAD) -o "$@" "$<"
 
 clean:
 	rm -rf $(STL_DIR) dist/

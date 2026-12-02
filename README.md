@@ -18,6 +18,7 @@ This repo generates the axle, clamps, crosspiece, and triangular support for a r
 | Clamp (left) | `designs/clamp.scad` | `lado_tuerca="izquierda"` |
 | Clamp (right) | `designs/clamp.scad` | `lado_tuerca="derecha"` |
 | Triangle support | `designs/triangle.scad` | `lado="fijo"` (8.2 mm) or `"libre"` (8.5 mm) |
+| Integrated support | `designs/triangle_clamp.scad` | One-piece triangle + two clamps, open-top U-slot (110 mm mount height), angled M3 cone-point rod-lock on both faces (presses rod down into seat). Single variant — print twice. |
 | Crosspiece | `designs/crosspiece.scad` | Connects clamps to the axle |
 
 > **For contributors**: design decisions, invariants, and the verification workflow live in [`AGENTS.md`](AGENTS.md).
@@ -47,10 +48,10 @@ Requires [OpenSCAD](https://openscad.org/) (macOS auto-discovered if installed i
 ## Assembly
 
 1. Press-fit the 608ZZ bearing into each end of the axle sleeve.
-2. Slide the M8 rod through the axle and both bearings.
-3. Attach the clamps to the printer frame extrusion.
-4. Mount the crosspiece between clamps.
-5. Insert the axle into the crosspiece and secure with the triangular brace.
+2. Mount the two integrated supports on the printer frame extrusion and tighten their clamp M3 bolts.
+3. Slide the M8 rod through the axle and both bearings.
+4. Drop the axle into the supports' top slots.
+5. Lock the rod in each support with an **M3x12 cone-point set screw (DIN 914) + captured M3 nut** — use either face; the other is a spare. The angled bore aims above the rod center, so the cone tip presses the rod **down** into the U-seat instead of lifting it. Optional: center-punch a shallow dimple in the M8 rod at each seat for a positive lock. The spool should then turn on the 608ZZ bearings, not spin the rod.
 
 ## License
 
