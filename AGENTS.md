@@ -74,19 +74,20 @@ STL naming: lowercase with underscores; parametric variants append the override 
 
 ### Axle retaining pins (pasadores — must not regress)
 
-- The 1 kg light axle is 82 mm total: 70 mm spool span + 6 mm solid `pin_zone` per
-  side. Each zone carries a transverse 5.0 mm hole (`pin_z = 10.5` from the face)
-  for the printed pin (`axle_pin.scad`: 4.6 mm shaft + head, 0.4 clearance).
-- The tube void (`mid_len`) must NEVER extend into the pin zones:
-  `mid_len = width − 2×bearing_depth − 3 − 2×pin_zone` (stays 52). The 0.5 mm wall
-  between each hole and its bearing pocket is per spec — do not move holes toward
-  the pockets to "strengthen" it; move `pin_zone` instead.
+- The 1 kg light axle is 92 mm total for pins fully outboard of a 65 mm spool
+  (spool edge at 13.5 from each face). Each side carries a transverse 3.2 mm hole
+  (`pin_z = 10.1` from the face) for the printed pin (`axle_pin.scad`: 2.8 mm shaft
+  + 6 mm head, 0.4 clearance). Printed pins are fragile — spares expected.
+- The tube void (`mid_len = width − 2×void_margin`, stays 52, spans z=20..72) must
+  NEVER extend toward the pin holes. Keep 1.0 mm wall between each hole and its
+  bearing pocket; keep the head (spans z=7.1..13.1) clear of the spool edge.
 - Holes are offset `pin_off = 12` in Y (chord, NOT centered): a centered hole
   crosses the 8.2 bore where the steel M8 rod sits. Hole edge nearest the axis is
-  9.5 mm > bore 4.1 mm. `axle_pin.scad` derives its shaft from the same offset
+  10.4 mm > bore 4.1 mm. `axle_pin.scad` derives its shaft from the same offset
   (`span = 2×sqrt(27.8² − 12²)`); keep both `pin_off` values in sync.
 - Verification additions: hole-presence scan (hole-wall vertices near both pin
-  planes, well above zero) plus the unchanged pocket-ring check (≈ 11.25, never 0).
+  planes, well above zero; none near the bore) plus the unchanged pocket-ring
+  check (≈ 11.25, never 0).
 
 ### Verification before committing geometry changes
 
