@@ -21,6 +21,7 @@ STLS := \
 STLS += \
 	$(STL_DIR)/axle_1kg_light.stl \
 	$(STL_DIR)/axle_1kg_light_v2.stl \
+	$(STL_DIR)/axle_pin.stl \
 	$(STL_DIR)/axle_test.stl
 
 # Parametric variants from designs/triangle.scad / designs/clamp.scad
@@ -52,6 +53,10 @@ $(STL_DIR)/axle_1kg_light.stl: designs/axle_1kg_light.scad
 	$(OPENSCAD) -o "$@" "$<"
 
 $(STL_DIR)/axle_1kg_light_v2.stl: designs/axle_1kg_light_v2.scad
+	@mkdir -p $(STL_DIR)
+	$(OPENSCAD) -o "$@" "$<"
+
+$(STL_DIR)/axle_pin.stl: designs/axle_pin.scad
 	@mkdir -p $(STL_DIR)
 	$(OPENSCAD) -o "$@" "$<"
 
