@@ -67,6 +67,7 @@ total_span = block_w * 2 + block_gap; // 534.308
 joint_tol = 0.25;    // mm, clearance for print fit (0.2-0.3)
 joint_depth = 5;     // mm, tongue depth along X (keeps rendered segments <= 200 mm)
 joint_h = 16;        // mm, tongue height (Z) centered on joiner
+joint_taper = 1.2;   // mm, dovetail taper: tongue is wider at the tip than the base
 joint_bolt_d = 3.4;  // mm, M3 through joint flange
 joint_bolt_z = [10, 34]; // mm from block bottom, two bolts per joint
 joint_flange_w = 10; // mm, flange width (X) around joint; keeps segments <= 200 mm
@@ -145,34 +146,60 @@ module arm_mount_holes() {
 }
 
 module joint_tongue(at_x, side) {
-    // Simple rectangular tongue (printable, robust). Tolerance is applied to the pocket.
-    // side="right": tongue protrudes +X starting at at_x.
-    // side="left":  tongue protrudes -X starting at at_x.
+    // Trapezoid/dovetail tongue in the XZ plane, extruded through Y.
+    // Narrower at the base, wider at the tip: resists pull-apart without supports.
+    // side="right": tongue protrudes +X starting at at_x (base).
+    // side="left":  tongue protrudes -X starting at at_x (base).
     zc = joiner_z0 + joiner_h/2;
-    z1 = zc - joint_h/2;
+    zb = zc - joint_h/2;
+    zt = zc + joint_h/2;
     if (side == "right") {
-        translate([at_x - 0.01, -0.1, z1])
-            cube([joint_depth + 0.01, joiner_t + 0.2, joint_h]);
+        translate([0, -0.1, 0])
+            linear_extrude(height = joiner_t + 0.2)
+                polygon(points=[
+                    [at_x - 0.01, zb + joint_taper],
+                    [at_x + joint_depth, zb],
+                    [at_x + joint_depth, zt],
+                    [at_x - 0.01, zt - joint_taper]
+                ]);
     } else {
-        translate([at_x - joint_depth, -0.1, z1])
-            cube([joint_depth + 0.01, joiner_t + 0.2, joint_h]);
+        translate([0, -0.1, 0])
+            linear_extrude(height = joiner_t + 0.2)
+                polygon(points=[
+                    [at_x + 0.01, zb + joint_taper],
+                    [at_x - joint_depth, zb],
+                    [at_x - joint_depth, zt],
+                    [at_x + 0.01, zt - joint_taper]
+                ]);
     }
 }
 
 module joint_tongue_cut(at_x, side) {
-    // Clearance pocket for receiving a rectangular tongue.
-    // side="right": pocket opens at at_x and goes +X into this segment (receives tongue coming from -X / left neighbor).
-    // side="left":  pocket opens at at_x and goes -X into this segment (receives tongue coming from +X / right neighbor).
+    // Clearance pocket for the trapezoid/dovetail tongue.
+    // side="right": pocket opens at at_x and goes +X into this segment.
+    // side="left":  pocket opens at at_x and goes -X into this segment.
     zc = joiner_z0 + joiner_h/2;
-    z1 = zc - joint_h/2 - joint_tol;
-    h = joint_h + 2*joint_tol;
-    d = joint_depth + joint_tol;
+    zb = zc - joint_h/2;
+    zt = zc + joint_h/2;
+    tol = joint_tol;
     if (side == "right") {
-        translate([at_x - 0.01, -0.1, z1])
-            cube([d + 0.01, joiner_t + 0.2, h]);
+        translate([0, -0.1, 0])
+            linear_extrude(height = joiner_t + 0.2)
+                polygon(points=[
+                    [at_x - 0.01, zb + joint_taper - tol],
+                    [at_x + joint_depth + tol, zb - tol],
+                    [at_x + joint_depth + tol, zt + tol],
+                    [at_x - 0.01, zt - joint_taper + tol]
+                ]);
     } else {
-        translate([at_x - d, -0.1, z1])
-            cube([d + 0.01, joiner_t + 0.2, h]);
+        translate([0, -0.1, 0])
+            linear_extrude(height = joiner_t + 0.2)
+                polygon(points=[
+                    [at_x + 0.01, zb + joint_taper - tol],
+                    [at_x - joint_depth - tol, zb - tol],
+                    [at_x - joint_depth - tol, zt + tol],
+                    [at_x + 0.01, zt - joint_taper + tol]
+                ]);
     }
 }
 
@@ -235,15 +262,15 @@ module segment_cuts() {
         joint_bolts(seg_left_end);
     }
     if (segment == "middle") {
-        // Left end: pocket receives left segment tongue. Left tongue tip is at seg_left_end + flange_w/2 + joint_depth.
-        joint_tongue_cut(seg_mid_start - joint_flange_w/2, "right");
+        // Left end: pocket receives left segment tongue at the RIGHT face of the middle flange.
+        joint_tongue_cut(seg_mid_start + joint_flange_w/2, "right");
         joint_bolts(seg_mid_start);
         // Right end: bolts for tongue that goes into right segment
         joint_bolts(seg_mid_end);
     }
     if (segment == "right") {
-        // Left end: pocket receives middle segment tongue.
-        joint_tongue_cut(seg_right_start - joint_flange_w/2, "right");
+        // Left end: pocket receives middle segment tongue at the RIGHT face of the right flange.
+        joint_tongue_cut(seg_right_start + joint_flange_w/2, "right");
         joint_bolts(seg_right_start);
     }
 }
