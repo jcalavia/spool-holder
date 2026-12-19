@@ -36,6 +36,11 @@ STLS += \
 STLS += \
 	$(STL_DIR)/triangle_clamp.stl
 
+# CoPrint KCM 8-color bar mount: 2 clamp arms (joiner targets added separately).
+STLS += \
+	$(STL_DIR)/coprint_bar_arm_izquierda.stl \
+	$(STL_DIR)/coprint_bar_arm_derecha.stl
+
 .PHONY: all clean
 
 all: $(STLS)
@@ -83,6 +88,14 @@ $(STL_DIR)/triangle_8.5.stl: designs/triangle.scad
 $(STL_DIR)/triangle_clamp.stl: designs/triangle_clamp.scad
 	@mkdir -p $(STL_DIR)
 	$(OPENSCAD) -o "$@" "$<"
+
+$(STL_DIR)/coprint_bar_arm_izquierda.stl: designs/coprint_bar_arm.scad
+	@mkdir -p $(STL_DIR)
+	$(OPENSCAD) -o "$@" -D 'lado_tuerca="izquierda"' "$<"
+
+$(STL_DIR)/coprint_bar_arm_derecha.stl: designs/coprint_bar_arm.scad
+	@mkdir -p $(STL_DIR)
+	$(OPENSCAD) -o "$@" -D 'lado_tuerca="derecha"' "$<"
 
 clean:
 	rm -rf $(STL_DIR) dist/
