@@ -99,6 +99,15 @@ STL naming: lowercase with underscores; parametric variants append the override 
 4. Flat-facet cylinder meshes have NO mid-span vertices on longitudinal surfaces:
    check volume + face bands, never z-band minimums, when verifying tube/groove features.
 
+### CoPrint KCM 8-color bar mount (author invariants)
+
+- Two holder blocks are side-by-side along global X with `block_gap = 3` mm; total span 534.308 mm.
+- Holder **back flange faces the bar/joiner**; the front/assembly/bore face and top retention area must stay clear. Joiner plate sits only behind the back flange.
+- Mount pattern source: measured from `4x-cx1holder.stl`; per block X=[66.427,132.827,199.227] mm from block left edge, Z=[5,25] mm from block bottom (6 M3 holes/block).
+- `offset_front` is measured from the bar outer/front surface to the holder back-flange mounting face (default 60 mm). Do not silently change its datum.
+- The joiner is split into `left|middle|right` because the full span exceeds the usable bed; `middle` must bridge the 3 mm gap between blocks. Keep joints printable (`joint_tol` 0.2–0.3 mm, no supports).
+- Maker-facing parts/assembly/hardware notes live in README.md (see its Print Settings); do not duplicate them here.
+
 ## Working Rules for Agents
 
 - All changes go through the Makefile workflow; never hand-craft STL paths.
