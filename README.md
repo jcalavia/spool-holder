@@ -21,6 +21,23 @@ This repo generates the axle, clamps, crosspiece, and triangular support for a r
 | Triangle support | `designs/triangle.scad` | `lado="fijo"` (8.2 mm) or `"libre"` (8.5 mm) |
 | Integrated support | `designs/triangle_clamp.scad` | One-piece triangle + two clamps, open-top U-slot (110 mm mount height), angled M3 cone-point rod-lock on both faces (presses rod down into seat). Single variant — print twice. |
 | Crosspiece | `designs/crosspiece.scad` | Connects clamps to the axle |
+| CoPrint bar arm (left) | `designs/coprint_bar_arm.scad` | `lado_tuerca="izquierda"`; 19.2 mm bar clamp + 60 mm forward arm (`offset_front`) + joiner pad |
+| CoPrint bar arm (right) | `designs/coprint_bar_arm.scad` | `lado_tuerca="derecha"`; second arm for the other bar clamp |
+| CoPrint joiner (left) | `designs/coprint_joiner.scad` | `segment="left"`; back plate under the left holder block |
+| CoPrint joiner (middle) | `designs/coprint_joiner.scad` | `segment="middle"`; spans the 3 mm gap and mechanically joins both holder blocks |
+| CoPrint joiner (right) | `designs/coprint_joiner.scad` | `segment="right"`; back plate under the right holder block |
+
+### CoPrint KCM 8-color mount
+
+The CoPrint mount carries two CoPrint 4-extruder holder blocks side-by-side (8-color KCM), clamped to the 19.2 mm bottom-front extrusion, with a 60 mm front offset. The holder **back flange faces the bar/joiner**; the holder front/assembly/bore face must remain clear.
+
+Hardware: M3x20–25 for each bar clamp, M3x10–12 for each block-to-joiner mounting hole (6 per block), M3x12 for joiner segment joints, M3x10–12 for arm-to-joiner pads; M3 nuts throughout.
+
+Assembly:
+1. Print one left and one right `coprint_bar_arm`; print the three `coprint_joiner` segments.
+2. Bolt the joiner segments together at the tongue-and-groove joints with M3 hardware. The middle segment bridges the gap between the two holder blocks.
+3. Bolt each holder block to the joiner using its 6 back-flange M3 holes (front/assembly face stays clear).
+4. Clamp both arms to the 19.2 mm bar and bolt each arm pad to the joiner (slotted holes allow small adjustment).
 
 > **For contributors**: design decisions, invariants, and the verification workflow live in [`AGENTS.md`](AGENTS.md).
 
@@ -31,7 +48,7 @@ This repo generates the axle, clamps, crosspiece, and triangular support for a r
 | Layer height | 0.2 mm |
 | Infill | 30–40 % (axle), 20 % (triangle), 40 % (clamps), 15–20 % (light axles — wall-based) |
 | Supports | No |
-| Orientation | Flat on build plate; **light axles standing on end** (bearing face down) |
+| Orientation | Flat on build plate; **light axles standing on end** (bearing face down); CoPrint joiner segments flat on their large face, CoPrint arms flat on their side |
 | Perimeters | 3 |
 
 **Recommended filament**: PLA or PETG. The axle sleeve benefits from higher infill for rigidity.
