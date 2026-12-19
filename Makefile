@@ -36,10 +36,13 @@ STLS += \
 STLS += \
 	$(STL_DIR)/triangle_clamp.stl
 
-# CoPrint KCM 8-color bar mount: 2 clamp arms (joiner targets added separately).
+# CoPrint KCM 8-color bar mount: 2 clamp arms + 3 joiner segments (2 blocks).
 STLS += \
 	$(STL_DIR)/coprint_bar_arm_izquierda.stl \
-	$(STL_DIR)/coprint_bar_arm_derecha.stl
+	$(STL_DIR)/coprint_bar_arm_derecha.stl \
+	$(STL_DIR)/coprint_joiner_left.stl \
+	$(STL_DIR)/coprint_joiner_middle.stl \
+	$(STL_DIR)/coprint_joiner_right.stl
 
 .PHONY: all clean
 
@@ -96,6 +99,18 @@ $(STL_DIR)/coprint_bar_arm_izquierda.stl: designs/coprint_bar_arm.scad
 $(STL_DIR)/coprint_bar_arm_derecha.stl: designs/coprint_bar_arm.scad
 	@mkdir -p $(STL_DIR)
 	$(OPENSCAD) -o "$@" -D 'lado_tuerca="derecha"' "$<"
+
+$(STL_DIR)/coprint_joiner_left.stl: designs/coprint_joiner.scad
+	@mkdir -p $(STL_DIR)
+	$(OPENSCAD) -o "$@" -D 'segment="left"' "$<"
+
+$(STL_DIR)/coprint_joiner_middle.stl: designs/coprint_joiner.scad
+	@mkdir -p $(STL_DIR)
+	$(OPENSCAD) -o "$@" -D 'segment="middle"' "$<"
+
+$(STL_DIR)/coprint_joiner_right.stl: designs/coprint_joiner.scad
+	@mkdir -p $(STL_DIR)
+	$(OPENSCAD) -o "$@" -D 'segment="right"' "$<"
 
 clean:
 	rm -rf $(STL_DIR) dist/
