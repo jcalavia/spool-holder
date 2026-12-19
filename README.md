@@ -35,7 +35,7 @@ Hardware: M3x20–25 for each bar clamp, M3x10–12 for each block-to-joiner mou
 
 Assembly:
 1. Print one left and one right `coprint_bar_arm`; print the three `coprint_joiner` segments.
-2. Bolt the joiner segments together at the tongue-and-groove joints with M3 hardware. The middle segment bridges the gap between the two holder blocks.
+2. Bolt the joiner segments together at the dovetail tongue-and-groove joints with M3 hardware. The middle segment bridges the gap between the two holder blocks.
 3. Bolt each holder block to the joiner using its 6 back-flange M3 holes (front/assembly face stays clear).
 4. Clamp both arms to the 19.2 mm bar and bolt each arm pad to the joiner (slotted holes allow small adjustment).
 
