@@ -93,7 +93,7 @@ pad_h = placa_alto;        // mm, same height as clamp base for stiffness
 pad_w = placa_ancho;       // mm, same width as clamp base
 
 // Arm-to-joiner M3 holes (vertical spacing, matches coprint_joiner.scad arm mount holes)
-arm_hole_z = [10, 38];     // mm from bottom
+arm_hole_z = [5, 25];      // mm from bottom (carriage mounting holes Z=5,25)
 arm_hole_d = d_m3 + clearance; // 3.4mm M3 clearance
 
 // =====================================================
@@ -143,15 +143,14 @@ carriage_front_y = carriage_back_y + carriage_depth;                     // 89.5
 carriage_bottom_z = 0;                                   // sits on the bottom wall
 carriage_top_z    = carriage_bottom_z + carriage_height; // 37.5
 
-// Bottom wall spans from under the clamp to the front leg, under the carriage
-// AND the joiner (which sits in front of the carriage).
+// Bottom wall spans from under the clamp to the carriage front (mounting face).
 bottom_back_y  = 0;
-bottom_front_y = carriage_front_y + joiner_t;          // 95.5 (carriage front + joiner)
+bottom_front_y = carriage_front_y;                     // 89.5 (carriage front = mounting face)
 
-// Pad (joiner interface): the joiner sits IN FRONT of the carriage (bolting the
-// carriage front face, far from the bar); the pad bolts the joiner's outer face.
-pad_back_y = bottom_front_y;                           // 95.5
-arm_end_y  = pad_back_y + pad_t;                       // 101.5
+// Pad: bolts the carriage's OUTER mounting column directly. The joiner bolts the
+// inner columns; both sit on the mounting face side by side in X.
+pad_back_y = bottom_front_y;                           // 89.5
+arm_end_y  = pad_back_y + pad_t;                       // 95.5
 
 // Reported: distance from bar front surface to holder back-flange mounting face.
 offset_front = arm_end_y - bar_front_y;                // ~87.8 (was fixed 60)
