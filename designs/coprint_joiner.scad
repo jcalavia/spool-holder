@@ -72,6 +72,10 @@ joint_bolt_d = 3.4;  // mm, M3 through joint flange
 joint_bolt_z = [10, 34]; // mm from block bottom, two bolts per joint
 joint_flange_w = 10; // mm, flange width (X) around joint; keeps segments <= 200 mm
 
+// bottom rib (L-channel flange) — stiffens the 6mm plate against X-bending
+rib_depth = 12;      // mm, rib Y depth (extends -Y, toward the bar / away from holder)
+rib_t = 6;           // mm, rib Z thickness (hangs below the plate bottom, z<0)
+
 // =====================================================
 // DERIVED
 // =====================================================
@@ -222,6 +226,16 @@ module base_plate() {
         cube([seg_w, joiner_t, joiner_h]);
 }
 
+module bottom_rib() {
+    // L-channel flange fused along the bottom edge of the plate, full segment
+    // span. Extends -Y (toward the bar, away from the holder blocks at +Y) and
+    // hangs below the plate bottom (z<0) so it clears the block/arm holes
+    // (z>=5) and the joint tongue (z 0..6.2). Its Y (0..joiner_t) overlaps the
+    // plate at z=0 so the union stays one solid.
+    translate([seg_x, -rib_depth, joiner_z0 - rib_t])
+        cube([seg_w, rib_depth + joiner_t, rib_t]);
+}
+
 module joint_flange(at_x) {
     // rectangular flange around joint for bolt bearing (centered on at_x)
     translate([at_x - joint_flange_w/2, 0, joiner_z0])
@@ -231,6 +245,7 @@ module joint_flange(at_x) {
 module segment_solid() {
     union() {
         base_plate();
+        bottom_rib();
 
         // joint flanges / tongues
         if (segment == "left") {
