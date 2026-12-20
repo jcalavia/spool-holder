@@ -143,14 +143,15 @@ carriage_front_y = carriage_back_y + carriage_depth;                     // 89.5
 carriage_bottom_z = 0;                                   // sits on the bottom wall
 carriage_top_z    = carriage_bottom_z + carriage_height; // 37.5
 
-// Bottom wall spans from under the clamp to the front leg (carriage front + clear).
+// Bottom wall spans from under the clamp to the front leg, under the carriage
+// AND the joiner (which sits in front of the carriage).
 bottom_back_y  = 0;
-bottom_front_y = carriage_front_y + carriage_clear;    // 91.5
+bottom_front_y = carriage_front_y + joiner_t;          // 95.5 (carriage front + joiner)
 
-// Pad (joiner interface): back face just clear of the carriage front; arm ends
-// at the joiner back face.
-pad_back_y = bottom_front_y;                           // 91.5
-arm_end_y  = pad_back_y + pad_t;                       // 97.5
+// Pad (joiner interface): the joiner sits IN FRONT of the carriage (bolting the
+// carriage front face, far from the bar); the pad bolts the joiner's outer face.
+pad_back_y = bottom_front_y;                           // 95.5
+arm_end_y  = pad_back_y + pad_t;                       // 101.5
 
 // Reported: distance from bar front surface to holder back-flange mounting face.
 offset_front = arm_end_y - bar_front_y;                // ~87.8 (was fixed 60)
