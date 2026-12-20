@@ -102,10 +102,11 @@ STL naming: lowercase with underscores; parametric variants append the override 
 ### CoPrint KCM 8-color bar mount (author invariants)
 
 - Two holder blocks are side-by-side along global X with `block_gap = 3` mm; total span 534.308 mm.
-- Holder **back flange faces the bar/joiner**; the front/assembly/bore face and top retention area must stay clear. Joiner plate sits only behind the back flange.
+- Carriage (holder block) size from `4x-cx1holder.stl`: depth (Y) 50.3 mm, height (Z) 37.5 mm. The C support wraps the carriage on the OUTSIDE; the 19.2 mm bar is aligned with the carriage TOP (bar center = carriage top).
+- Each C support = bar clamp + 30° sloped down-leg (parameter `slope_deg`, >= 30) + bottom wall + front leg + a vertical back-leg / diagonal brace triangulating the back corner. The brace lands BEHIND the carriage (never crossing it); the bar-facing carriage side stays open for cables.
 - Mount pattern source: measured from `4x-cx1holder.stl`; per block X=[66.427,132.827,199.227] mm from block left edge, Z=[5,25] mm from block bottom (6 M3 holes/block).
-- `offset_front` is measured from the bar outer/front surface to the holder back-flange mounting face (default 60 mm). Do not silently change its datum.
-- The joiner is split into `left|middle|right` because the full span exceeds the usable bed; `middle` must bridge the 3 mm gap between blocks. Keep joints printable (`joint_tol` 0.2–0.3 mm, trapezoid/dovetail tongue, no supports).
+- `offset_front` (bar front surface -> holder back-flange mounting face) is DERIVED from `slope_deg` + `carriage_depth` (~88 mm at defaults); it is no longer a fixed 60 mm datum.
+- The joiner is split into `left|middle|right` because the full span exceeds the usable bed; `middle` must bridge the 3 mm gap between blocks. Keep joints printable (`joint_tol` 0.2–0.3 mm, trapezoid/dovetail tongue, no supports). A bottom rib (L-channel) stiffens the plate against X-bending.
 - Maker-facing parts/assembly/hardware notes live in README.md (see its Print Settings); do not duplicate them here.
 
 ## Working Rules for Agents

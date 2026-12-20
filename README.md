@@ -16,28 +16,28 @@ This repo generates the axle, clamps, crosspiece, and triangular support for a r
 | Axle (1 kg light v2) | `designs/axle_1kg_light_v2.scad` | Earlier lightened variant (~54 g printed); kept as reference |
 | Axle (200 g) | `designs/axle.scad` | Parametric; `width=48` for 200 g spools |
 | Axle test piece | `designs/axle_test.scad` | Minimal print to verify 608ZZ fit |
-| Clamp (left) | `designs/clamp.scad` | `lado_tuerca="izquierda"` |
-| Clamp (right) | `designs/clamp.scad` | `lado_tuerca="derecha"` |
 | Triangle support | `designs/triangle.scad` | `lado="fijo"` (8.2 mm) or `"libre"` (8.5 mm) |
 | Integrated support | `designs/triangle_clamp.scad` | One-piece triangle + two clamps, open-top U-slot (110 mm mount height), angled M3 cone-point rod-lock on both faces (presses rod down into seat). Single variant — print twice. |
 | Crosspiece | `designs/crosspiece.scad` | Connects clamps to the axle |
-| CoPrint bar arm (left) | `designs/coprint_bar_arm.scad` | `lado_tuerca="izquierda"`; 19.2 mm bar clamp + 60 mm forward arm (`offset_front`) + joiner pad |
-| CoPrint bar arm (right) | `designs/coprint_bar_arm.scad` | `lado_tuerca="derecha"`; second arm for the other bar clamp |
+| CoPrint C support (left) | `designs/coprint_bar_arm.scad` | `lado_tuerca="izquierda"`; 19.2 mm bar clamp + C support (30° sloped down-leg) wrapping the carriage + joiner pad |
+| CoPrint C support (right) | `designs/coprint_bar_arm.scad` | `lado_tuerca="derecha"`; second C support for the other bar clamp |
 | CoPrint joiner (left) | `designs/coprint_joiner.scad` | `segment="left"`; back plate under the left holder block |
 | CoPrint joiner (middle) | `designs/coprint_joiner.scad` | `segment="middle"`; spans the 3 mm gap and mechanically joins both holder blocks |
 | CoPrint joiner (right) | `designs/coprint_joiner.scad` | `segment="right"`; back plate under the right holder block |
 
 ### CoPrint KCM 8-color mount
 
-The CoPrint mount carries two CoPrint 4-extruder holder blocks side-by-side (8-color KCM), clamped to the 19.2 mm bottom-front extrusion, with a 60 mm front offset. The holder **back flange faces the bar/joiner**; the holder front/assembly/bore face must remain clear.
+The CoPrint mount carries two CoPrint 4-extruder holder blocks side-by-side (8-color KCM) via two C-shaped supports and a three-segment joiner. The two C supports clamp the 19.2 mm bottom-front extrusion and wrap the extruder carriage; the joiner (stiffened with a bottom rib) bolts the holder blocks together and cross-braces the two supports. The 19.2 mm bar is aligned with the **top** of the carriage. Each C support drops from the clamp on a **30° sloped down-leg** (parameter `slope_deg`), runs under the carriage, and rises at the front to the joiner pad. The holder front/assembly/bore face stays clear; the bar-facing side stays open for cables.
 
-Hardware: M3x20–25 for each bar clamp, M3x10–12 for each block-to-joiner mounting hole (6 per block), M3x12 for joiner segment joints, M3x10–12 for arm-to-joiner pads; M3 nuts throughout.
+`offset_front` (bar front surface → holder back-flange mounting face) is **derived** from the slope + carriage depth (~88 mm at defaults), not fixed.
+
+Hardware: M3x20–25 for each bar clamp, M3x10–12 for each block-to-joiner mounting hole (6 per block), M3x12 for joiner segment joints, M3x10–12 for arm-to-joiner pads; M3 nuts throughout. Print in PETG (creep resistance under the ~2–3 kg extruder load).
 
 Assembly:
-1. Print one left and one right `coprint_bar_arm`; print the three `coprint_joiner` segments.
+1. Print one left and one right `coprint_bar_arm` (C support); print the three `coprint_joiner` segments.
 2. Bolt the joiner segments together at the dovetail tongue-and-groove joints with M3 hardware. The middle segment bridges the gap between the two holder blocks.
 3. Bolt each holder block to the joiner using its 6 back-flange M3 holes (front/assembly face stays clear).
-4. Clamp both arms to the 19.2 mm bar and bolt each arm pad to the joiner (slotted holes allow small adjustment).
+4. Clamp both C supports to the 19.2 mm bar and bolt each pad to the joiner (slotted holes allow small adjustment).
 
 > **For contributors**: design decisions, invariants, and the verification workflow live in [`AGENTS.md`](AGENTS.md).
 
