@@ -17,7 +17,7 @@ designs/                 # OpenSCAD sources (one file per model/variant)
   axle_pin.scad          # Printed retaining pin for the light axle
   triangle_clamp.scad    # One-piece support (triangle + two clamps + U-slot)
   coprint_bar_arm.scad   # CoPrint C support (bar clamp + C wrap + joiner pad)
-  coprint_joiner.scad    # CoPrint 3-segment joiner (back plate)
+  coprint_joiner.scad    # CoPrint 2-segment joiner (4 inner holes)
 stl/                     # Generated STLs (gitignored — NEVER commit)
 Makefile                 # `make all` renders every STL; `make clean` removes them
 .github/workflows/render.yml  # CI renders STLs on pushes touching designs/*.scad
@@ -102,9 +102,9 @@ STL naming: lowercase with underscores; parametric variants append the override 
 - Two holder blocks are side-by-side along global X with `block_gap = 3` mm; total span 534.308 mm.
 - Carriage (holder block) size from `4x-cx1holder.stl`: depth (Y) 50.3 mm, height (Z) 37.5 mm. The C support wraps the carriage on the OUTSIDE; the 19.2 mm bar is aligned with the carriage TOP (bar center = carriage top).
 - Each C support = bar clamp + 30° sloped down-leg (parameter `slope_deg`, >= 30) + bottom wall + front leg + a vertical back-leg / diagonal brace triangulating the back corner. The brace lands BEHIND the carriage (never crossing it); the bar-facing carriage side stays open for cables.
-- Mount pattern source: measured from `4x-cx1holder.stl`; per block X=[66.427,132.827,199.227] mm from block left edge, Z=[5,25] mm from block bottom (6 M3 holes/block).
+- Mount pattern source: measured from `4x-cx1holder.stl`; per block 3 columns X=[66.427,132.827,199.227] mm, 2 rows Z=[5,25] mm (6 M3 holes/block). The two **outer** columns (block1 X=66.427, block2 X=467.881 global) bolt the C-support pads; the four **inner** columns (global X=[132.827,199.227,335.081,401.481]) bolt the joiner.
 - `offset_front` (bar front surface -> holder back-flange mounting face) is DERIVED from `slope_deg` + `carriage_depth` (~88 mm at defaults); it is no longer a fixed 60 mm datum.
-- The joiner is split into `left|middle|right` because the full span exceeds the usable bed; `middle` must bridge the 3 mm gap between blocks. Keep joints printable (`joint_tol` 0.2–0.3 mm, trapezoid/dovetail tongue, no supports).
+- The joiner spans the four inner columns (global X 132.827..401.481) and is split into `left|right` (each ~134 mm, bed-safe); the dovetail joint crosses the 3 mm gap between blocks. Keep joints printable (`joint_tol` 0.2–0.3 mm, trapezoid/dovetail tongue, no supports).
 - Maker-facing parts/assembly/hardware notes live in README.md (see its Print Settings); do not duplicate them here.
 
 ## Working Rules for Agents

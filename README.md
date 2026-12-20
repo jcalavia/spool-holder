@@ -4,7 +4,7 @@ Filament spool holder and CoPrint KCM 8-color mount for Creality Ender 3 V3 Plus
 
 ## Description
 
-This repo generates the spool-holder parts and the CoPrint KCM 8-color mount. The light axle uses a 608ZZ bearing (22 mm OD × 7 mm width) press-fitted into a printed sleeve; two printed pins retain the spool. A one-piece triangular support (two clamps + open-top U-slot) mounts to the printer frame's 19.2 mm aluminium extrusion. The CoPrint mount carries two 4-extruder holder blocks via two C supports and a three-segment joiner.
+This repo generates the spool-holder parts and the CoPrint KCM 8-color mount. The light axle uses a 608ZZ bearing (22 mm OD × 7 mm width) press-fitted into a printed sleeve; two printed pins retain the spool. A one-piece triangular support (two clamps + open-top U-slot) mounts to the printer frame's 19.2 mm aluminium extrusion. The CoPrint mount carries two 4-extruder holder blocks via two C supports and a two-segment joiner.
 
 ### Parts
 
@@ -15,23 +15,22 @@ This repo generates the spool-holder parts and the CoPrint KCM 8-color mount. Th
 | Integrated support | `designs/triangle_clamp.scad` | One-piece triangle + two clamps, open-top U-slot (110 mm mount height), angled M3 cone-point rod-lock on both faces (presses rod down into seat). Single variant — print twice. |
 | CoPrint C support (left) | `designs/coprint_bar_arm.scad` | `lado_tuerca="izquierda"`; 19.2 mm bar clamp + C support (30° sloped down-leg) wrapping the carriage + joiner pad |
 | CoPrint C support (right) | `designs/coprint_bar_arm.scad` | `lado_tuerca="derecha"`; second C support for the other bar clamp |
-| CoPrint joiner (left) | `designs/coprint_joiner.scad` | `segment="left"`; back plate under the left holder block |
-| CoPrint joiner (middle) | `designs/coprint_joiner.scad` | `segment="middle"`; spans the 3 mm gap and mechanically joins both holder blocks |
-| CoPrint joiner (right) | `designs/coprint_joiner.scad` | `segment="right"`; back plate under the right holder block |
+| CoPrint joiner (left) | `designs/coprint_joiner.scad` | `segment="left"`; bolts block 1's two inner M3 holes |
+| CoPrint joiner (right) | `designs/coprint_joiner.scad` | `segment="right"`; bolts block 2's two inner M3 holes |
 
 ### CoPrint KCM 8-color mount
 
-The CoPrint mount carries two CoPrint 4-extruder holder blocks side-by-side (8-color KCM) via two C-shaped supports and a three-segment joiner. The two C supports clamp the 19.2 mm bottom-front extrusion and wrap the extruder carriage; the joiner bolts the holder blocks together and cross-braces the two supports. The 19.2 mm bar is aligned with the **top** of the carriage. Each C support drops from the clamp on a **30° sloped down-leg** (parameter `slope_deg`), runs under the carriage, and rises at the front to the joiner pad. The holder front/assembly/bore face stays clear; the bar-facing side stays open for cables.
+The CoPrint mount carries two CoPrint 4-extruder holder blocks side-by-side (8-color KCM) via two C-shaped supports and a two-segment joiner. The two C supports clamp the 19.2 mm bottom-front extrusion, wrap the extruder carriage, and bolt the carriage's two **outer** mounting columns; the joiner bolts the four **inner** mounting holes (2 per block) to tie the blocks together. The 19.2 mm bar is aligned with the **top** of the carriage. Each C support drops from the clamp on a **30° sloped down-leg** (parameter `slope_deg`), runs under the carriage, and rises at the front to its pad. The holder front/assembly/bore face stays clear; the bar-facing side stays open for cables.
 
-`offset_front` (bar front surface → holder back-flange mounting face) is **derived** from the slope + carriage depth (~88 mm at defaults), not fixed.
+`offset_front` (bar front surface → holder mounting face) is **derived** from the slope + carriage depth (~86 mm at defaults), not fixed.
 
-Hardware: M3x20–25 for each bar clamp, M3x10–12 for each block-to-joiner mounting hole (6 per block), M3x12 for joiner segment joints, M3x10–12 for arm-to-joiner pads; M3 nuts throughout. Print in PETG (creep resistance under the ~2–3 kg extruder load).
+Hardware: M3x20–25 for each bar clamp, M3x10–12 for each block-to-joiner mounting hole (2 per block) and each C-support pad-to-carriage hole, M3x12 for the joiner joint; M3 nuts throughout. Print in PETG (creep resistance under the ~2–3 kg extruder load).
 
 Assembly:
-1. Print one left and one right `coprint_bar_arm` (C support); print the three `coprint_joiner` segments.
-2. Bolt the joiner segments together at the dovetail tongue-and-groove joints with M3 hardware. The middle segment bridges the gap between the two holder blocks.
-3. Bolt each holder block to the joiner using its 6 back-flange M3 holes (front/assembly face stays clear).
-4. Clamp both C supports to the 19.2 mm bar and bolt each pad to the joiner (slotted holes allow small adjustment).
+1. Print one left and one right `coprint_bar_arm` (C support); print the two `coprint_joiner` segments.
+2. Bolt the joiner segments together at the dovetail joint with M3 hardware; the joint crosses the gap between the two holder blocks.
+3. Bolt each holder block to the joiner using its 2 inner M3 holes (Z=5 and Z=25). The outer holes stay clear for the C supports.
+4. Clamp both C supports to the 19.2 mm bar and bolt each pad to its block's outer M3 column (Z=5,25).
 
 > **For contributors**: design decisions, invariants, and the verification workflow live in [`AGENTS.md`](AGENTS.md).
 
