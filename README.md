@@ -21,7 +21,7 @@ This repo generates the spool-holder parts and the CoPrint KCM 8-color mount. Th
 
 ### CoPrint KCM 8-color mount
 
-The CoPrint mount carries two CoPrint 4-extruder holder blocks side-by-side (8-color KCM) via two C-shaped supports and a three-segment joiner. The two C supports clamp the 19.2 mm bottom-front extrusion and wrap the extruder carriage; the joiner (stiffened with a bottom rib) bolts the holder blocks together and cross-braces the two supports. The 19.2 mm bar is aligned with the **top** of the carriage. Each C support drops from the clamp on a **30° sloped down-leg** (parameter `slope_deg`), runs under the carriage, and rises at the front to the joiner pad. The holder front/assembly/bore face stays clear; the bar-facing side stays open for cables.
+The CoPrint mount carries two CoPrint 4-extruder holder blocks side-by-side (8-color KCM) via two C-shaped supports and a three-segment joiner. The two C supports clamp the 19.2 mm bottom-front extrusion and wrap the extruder carriage; the joiner bolts the holder blocks together and cross-braces the two supports. The 19.2 mm bar is aligned with the **top** of the carriage. Each C support drops from the clamp on a **30° sloped down-leg** (parameter `slope_deg`), runs under the carriage, and rises at the front to the joiner pad. The holder front/assembly/bore face stays clear; the bar-facing side stays open for cables.
 
 `offset_front` (bar front surface → holder back-flange mounting face) is **derived** from the slope + carriage depth (~88 mm at defaults), not fixed.
 
