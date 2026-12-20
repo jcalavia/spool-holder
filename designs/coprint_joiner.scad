@@ -158,8 +158,9 @@ module joint_tongue(at_x, side) {
     zb = zc - joint_h/2;
     zt = zc + joint_h/2;
     if (side == "right") {
-        translate([0, -0.1, 0])
-            linear_extrude(height = joiner_t + 0.2)
+        translate([0, joiner_t + 0.1, 0])
+            rotate([90, 0, 0])
+                linear_extrude(height = joiner_t + 0.2)
                 polygon(points=[
                     [at_x - 0.01, zb + joint_taper],
                     [at_x + joint_depth, zb],
@@ -167,8 +168,9 @@ module joint_tongue(at_x, side) {
                     [at_x - 0.01, zt - joint_taper]
                 ]);
     } else {
-        translate([0, -0.1, 0])
-            linear_extrude(height = joiner_t + 0.2)
+        translate([0, joiner_t + 0.1, 0])
+            rotate([90, 0, 0])
+                linear_extrude(height = joiner_t + 0.2)
                 polygon(points=[
                     [at_x + 0.01, zb + joint_taper],
                     [at_x - joint_depth, zb],
@@ -187,8 +189,9 @@ module joint_tongue_cut(at_x, side) {
     zt = zc + joint_h/2;
     tol = joint_tol;
     if (side == "right") {
-        translate([0, -0.1, 0])
-            linear_extrude(height = joiner_t + 0.2)
+        translate([0, joiner_t + 0.1, 0])
+            rotate([90, 0, 0])
+                linear_extrude(height = joiner_t + 0.2)
                 polygon(points=[
                     [at_x - 0.01, zb + joint_taper - tol],
                     [at_x + joint_depth + tol, zb - tol],
@@ -196,8 +199,9 @@ module joint_tongue_cut(at_x, side) {
                     [at_x - 0.01, zt - joint_taper + tol]
                 ]);
     } else {
-        translate([0, -0.1, 0])
-            linear_extrude(height = joiner_t + 0.2)
+        translate([0, joiner_t + 0.1, 0])
+            rotate([90, 0, 0])
+                linear_extrude(height = joiner_t + 0.2)
                 polygon(points=[
                     [at_x + 0.01, zb + joint_taper - tol],
                     [at_x - joint_depth - tol, zb - tol],
