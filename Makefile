@@ -24,10 +24,8 @@ STLS += \
 	$(STL_DIR)/axle_pin.stl \
 	$(STL_DIR)/axle_test.stl
 
-# Parametric variants from designs/triangle.scad / designs/clamp.scad
+# Parametric variants from designs/triangle.scad
 STLS += \
-	$(STL_DIR)/clamp_izquierda.stl \
-	$(STL_DIR)/clamp_derecha.stl \
 	$(STL_DIR)/triangle_8.2.stl \
 	$(STL_DIR)/triangle_8.5.stl
 
@@ -71,14 +69,6 @@ $(STL_DIR)/axle_pin.stl: designs/axle_pin.scad
 $(STL_DIR)/axle_test.stl: designs/axle_test.scad
 	@mkdir -p $(STL_DIR)
 	$(OPENSCAD) -o "$@" "$<"
-
-$(STL_DIR)/clamp_izquierda.stl: designs/clamp.scad
-	@mkdir -p $(STL_DIR)
-	$(OPENSCAD) -o "$@" -D 'lado_tuerca="izquierda"' "$<"
-
-$(STL_DIR)/clamp_derecha.stl: designs/clamp.scad
-	@mkdir -p $(STL_DIR)
-	$(OPENSCAD) -o "$@" -D 'lado_tuerca="derecha"' "$<"
 
 $(STL_DIR)/triangle_8.2.stl: designs/triangle.scad
 	@mkdir -p $(STL_DIR)
