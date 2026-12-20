@@ -5,27 +5,26 @@ Applies on top of the parent [`/Users/jcalavia/Development/Github/3d-design/AGEN
 
 ## Purpose
 
-Functional parts (not toys): a 608ZZ-bearing axle, extrusion clamps, and a triangular brace
-for a roller-style filament spool holder. Parts are printed on an Ender 3 V3 Plus
+Functional parts (not toys): a 608ZZ-bearing light axle with printed pins, a one-piece
+triangular support, and a CoPrint KCM 8-color mount. Parts are printed on an Ender 3 V3 Plus
 (300 × 300 mm bed; keep parts within ~250 × 250 mm usable footprint, no supports).
 
 ## Repo Layout
 
 ```
 designs/                 # OpenSCAD sources (one file per model/variant)
-  axle.scad              # Parametric solid axle (width via -D override)
   axle_1kg_light.scad    # Thin-tube light axle (see Design Decisions)
-  axle_1kg_light_v2.scad # Previous light variant, kept for reference
-  axle_test.scad         # 608ZZ press-fit test piece
-  clamp.scad             # Extrusion clamp (side via -D override)
-  triangle.scad          # Triangular brace (variant via -D override)
+  axle_pin.scad          # Printed retaining pin for the light axle
+  triangle_clamp.scad    # One-piece support (triangle + two clamps + U-slot)
+  coprint_bar_arm.scad   # CoPrint C support (bar clamp + C wrap + joiner pad)
+  coprint_joiner.scad    # CoPrint 3-segment joiner (back plate + bottom rib)
 stl/                     # Generated STLs (gitignored — NEVER commit)
 Makefile                 # `make all` renders every STL; `make clean` removes them
 .github/workflows/render.yml  # CI renders STLs on pushes touching designs/*.scad
 ```
 
 STL naming: lowercase with underscores; parametric variants append the override value
-(e.g. `triangle_8.2.stl`, `axle_1kg.stl`, `clamp_izquierda.stl`).
+(e.g. `coprint_bar_arm_izquierda.stl`, `coprint_joiner_left.stl`).
 
 ## Design Decisions (read before changing geometry)
 
@@ -34,7 +33,7 @@ STL naming: lowercase with underscores; parametric variants append the override 
 - 608ZZ bearing: 22 mm OD × 7 mm width. The axle pockets use **22.5 mm diameter × 7.5 mm depth**
   (0.5 mm press-fit tolerance; 7.5 mm leaves clearance for the bearing shield).
 - Pockets must be **open at both faces** — through to the outside. If a chamfer or feature
-  closes the opening, the bearing cannot be pressed in. See `axle_test.scad`.
+  closes the opening, the bearing cannot be pressed in.
 - M8 rod passes through an **8.2 mm bore** (0.2 mm clearance) along the full length.
 - 2021-09 lesson: a chamfer floor previously sealed both pockets; the fix pierces the
   chamfer by extending the pocket cylinders 0.02 mm past the face (z=−0.02 / z=width+0.02).
@@ -60,12 +59,11 @@ STL naming: lowercase with underscores; parametric variants append the override 
 - Therefore: to make a part genuinely lighter, make the *walls* thinner or remove solid
   bands — not add internal voids. (Measured: deep interior grooves + hex bore only saved 3 g.)
 
-### Axle light variants
+### Axle light variant
 
 | File | Design | CAD volume | Why it exists |
 |------|--------|-----------|---------------|
 | `axle_1kg_light.scad` | Thin-tube middle: 2 mm wall, 6 tangent grooves (d=8), chamfer 2.5, **no internal ring** | 50,420 mm³ (~35 g printed) | Prints as walls → real saving at any infill. **Print standing on end (bearing face down)** — flat would need unbridgeable 50 mm bridging |
-| `axle_1kg_light_v2.scad` | Deep grooves (d=10) + hexagonal bore (16.4 mm diagonal) + chamfer 2.5 | 143,214 mm³ (~54 g printed) | Previous variant; user printed and tested it — kept for reference |
 
 - The thin-tube middle length = `width − 2×bearing_depth − 3` (1.5 mm margin on each side):
   grooves must never intersect the bearing pockets.

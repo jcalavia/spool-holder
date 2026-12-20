@@ -1,24 +1,18 @@
 # spool-holder
 
-Filament spool holder for Creality Ender 3 V3 Plus. Holds 200 g and 1 kg spools on a 608ZZ bearing with an M8 steel rod axle.
+Filament spool holder and CoPrint KCM 8-color mount for Creality Ender 3 V3 Plus. Holds 1 kg spools on a 608ZZ bearing with an M8 steel rod axle (light axle + printed pins).
 
 ## Description
 
-This repo generates the axle, clamps, crosspiece, and triangular support for a roller-style spool holder. The axle uses a 608ZZ bearing (22 mm OD × 7 mm width) press-fitted into a printed sleeve. Two printed clamps grip the printer frame's 19.2 mm aluminium extrusion, and a hollow triangular brace provides vertical support.
+This repo generates the spool-holder parts and the CoPrint KCM 8-color mount. The light axle uses a 608ZZ bearing (22 mm OD × 7 mm width) press-fitted into a printed sleeve; two printed pins retain the spool. A one-piece triangular support (two clamps + open-top U-slot) mounts to the printer frame's 19.2 mm aluminium extrusion. The CoPrint mount carries two 4-extruder holder blocks via two C supports and a three-segment joiner.
 
 ### Parts
 
 | Part | File | Notes |
 |------|------|-------|
-| Axle (1 kg) | `designs/axle.scad` | Parametric; `width=76` for 1 kg spools |
-| Axle (1 kg light) | `designs/axle_1kg_light.scad` | Thin-tube middle + solid pin lands (92 mm total, CAD 101,850 mm³) for pins fully outboard of a 65 mm spool. **Print standing on end** (bearing face down) |
+| Axle (1 kg light) | `designs/axle_1kg_light.scad` | Thin-tube middle + solid pin lands (92 mm total) for pins fully outboard of a 65 mm spool. **Print standing on end** (bearing face down) |
 | Axle pin (pasador) | `designs/axle_pin.scad` | Tiny 2.8 mm shaft + 6 mm head for the 3.2 mm axle holes (0.4 clearance). Fragile — print lying flat, no supports, print spares. Two per light axle, friction fit; scale shaft ±1 % in slicer if loose/tight |
-| Axle (1 kg light v2) | `designs/axle_1kg_light_v2.scad` | Earlier lightened variant (~54 g printed); kept as reference |
-| Axle (200 g) | `designs/axle.scad` | Parametric; `width=48` for 200 g spools |
-| Axle test piece | `designs/axle_test.scad` | Minimal print to verify 608ZZ fit |
-| Triangle support | `designs/triangle.scad` | `lado="fijo"` (8.2 mm) or `"libre"` (8.5 mm) |
 | Integrated support | `designs/triangle_clamp.scad` | One-piece triangle + two clamps, open-top U-slot (110 mm mount height), angled M3 cone-point rod-lock on both faces (presses rod down into seat). Single variant — print twice. |
-| Crosspiece | `designs/crosspiece.scad` | Connects clamps to the axle |
 | CoPrint C support (left) | `designs/coprint_bar_arm.scad` | `lado_tuerca="izquierda"`; 19.2 mm bar clamp + C support (30° sloped down-leg) wrapping the carriage + joiner pad |
 | CoPrint C support (right) | `designs/coprint_bar_arm.scad` | `lado_tuerca="derecha"`; second C support for the other bar clamp |
 | CoPrint joiner (left) | `designs/coprint_joiner.scad` | `segment="left"`; back plate under the left holder block |
@@ -46,7 +40,7 @@ Assembly:
 | Setting | Value |
 |---------|-------|
 | Layer height | 0.2 mm |
-| Infill | 30–40 % (axle), 20 % (triangle), 40 % (clamps), 15–20 % (light axles — wall-based) |
+| Infill | 15–20 % (light axle — wall-based), 40 % (integrated support + CoPrint parts) |
 | Supports | No |
 | Orientation | Flat on build plate; **light axles standing on end** (bearing face down); CoPrint joiner segments flat on their large face, CoPrint arms flat on their side |
 | Perimeters | 3 |
