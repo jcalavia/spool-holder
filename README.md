@@ -1,26 +1,33 @@
 # spool-holder
 
-Filament spool holder for Creality Ender 3 V3 Plus. Holds 200 g and 1 kg spools on a 608ZZ bearing with an M8 steel rod axle.
+Filament spool holder and CoPrint KCM 8-color mount for Creality Ender 3 V3 Plus. Holds 1 kg spools on a 608ZZ bearing with an M8 steel rod axle (light axle + printed pins).
 
 ## Description
 
-This repo generates the axle, clamps, crosspiece, and triangular support for a roller-style spool holder. The axle uses a 608ZZ bearing (22 mm OD × 7 mm width) press-fitted into a printed sleeve. Two printed clamps grip the printer frame's 19.2 mm aluminium extrusion, and a hollow triangular brace provides vertical support.
+This repo generates the spool-holder parts and the CoPrint KCM 8-color mount. The light axle uses a 608ZZ bearing (22 mm OD × 7 mm width) press-fitted into a printed sleeve; two printed pins retain the spool. A one-piece triangular support (two clamps + open-top U-slot) mounts to the printer frame's 19.2 mm aluminium extrusion. The CoPrint mount carries two 4-extruder holder blocks via two C supports and a single joiner.
 
 ### Parts
 
 | Part | File | Notes |
 |------|------|-------|
-| Axle (1 kg) | `designs/axle.scad` | Parametric; `width=76` for 1 kg spools |
-| Axle (1 kg light) | `designs/axle_1kg_light.scad` | Thin-tube middle + solid pin lands (92 mm total, CAD 101,850 mm³) for pins fully outboard of a 65 mm spool. **Print standing on end** (bearing face down) |
+| Axle (1 kg light) | `designs/axle_1kg_light.scad` | Thin-tube middle + solid pin lands (92 mm total) for pins fully outboard of a 65 mm spool. **Print standing on end** (bearing face down) |
 | Axle pin (pasador) | `designs/axle_pin.scad` | Tiny 2.8 mm shaft + 6 mm head for the 3.2 mm axle holes (0.4 clearance). Fragile — print lying flat, no supports, print spares. Two per light axle, friction fit; scale shaft ±1 % in slicer if loose/tight |
-| Axle (1 kg light v2) | `designs/axle_1kg_light_v2.scad` | Earlier lightened variant (~54 g printed); kept as reference |
-| Axle (200 g) | `designs/axle.scad` | Parametric; `width=48` for 200 g spools |
-| Axle test piece | `designs/axle_test.scad` | Minimal print to verify 608ZZ fit |
-| Clamp (left) | `designs/clamp.scad` | `lado_tuerca="izquierda"` |
-| Clamp (right) | `designs/clamp.scad` | `lado_tuerca="derecha"` |
-| Triangle support | `designs/triangle.scad` | `lado="fijo"` (8.2 mm) or `"libre"` (8.5 mm) |
 | Integrated support | `designs/triangle_clamp.scad` | One-piece triangle + two clamps, open-top U-slot (110 mm mount height), angled M3 cone-point rod-lock on both faces (presses rod down into seat). Single variant — print twice. |
-| Crosspiece | `designs/crosspiece.scad` | Connects clamps to the axle |
+| CoPrint C support | `designs/coprint_bar_arm.scad` | Single variant (print twice); 19.2 mm bar clamp + C support (30° sloped down-leg) wrapping the carriage, pad bolts the outer mounting column |
+| CoPrint joiner | `designs/coprint_joiner.scad` | Single plate (278.7 mm) bolting the 4 inner M3 holes (2 per block) |
+
+### CoPrint KCM 8-color mount
+
+The CoPrint mount carries two CoPrint 4-extruder holder blocks side-by-side (8-color KCM) via two C-shaped supports and a single joiner. The two C supports clamp the 19.2 mm bottom-front extrusion, wrap the extruder carriage, and bolt the carriage's two **outer** mounting columns; the joiner bolts the four **inner** mounting holes (2 per block) to tie the blocks together. The 19.2 mm bar is aligned with the **top** of the carriage. Each C support drops from the clamp on a **30° sloped down-leg** (parameter `slope_deg`), runs under the carriage, and rises at the front to its pad. The holder front/assembly/bore face stays clear; the bar-facing side stays open for cables.
+
+`offset_front` (bar front surface → holder mounting face) is **derived** from the slope + carriage depth (~86 mm at defaults), not fixed.
+
+Hardware: M3x20–25 for each bar clamp, M3x10–12 for each block-to-joiner mounting hole (2 per block) and each C-support pad-to-carriage hole, M3x12 for the joiner joint; M3 nuts throughout. Print in PETG (creep resistance under the ~2–3 kg extruder load).
+
+Assembly:
+1. Print two `coprint_bar_arm` (C support, single variant); print one `coprint_joiner`.
+2. Bolt each holder block to the joiner using its 2 inner M3 holes (Z=5 and Z=25). The outer holes stay clear for the C supports.
+3. Clamp both C supports to the 19.2 mm bar and bolt each pad to its block's outer M3 column (Z=5,25).
 
 > **For contributors**: design decisions, invariants, and the verification workflow live in [`AGENTS.md`](AGENTS.md).
 
@@ -29,9 +36,9 @@ This repo generates the axle, clamps, crosspiece, and triangular support for a r
 | Setting | Value |
 |---------|-------|
 | Layer height | 0.2 mm |
-| Infill | 30–40 % (axle), 20 % (triangle), 40 % (clamps), 15–20 % (light axles — wall-based) |
+| Infill | 15–20 % (light axle — wall-based), 40 % (integrated support + CoPrint parts) |
 | Supports | No |
-| Orientation | Flat on build plate; **light axles standing on end** (bearing face down) |
+| Orientation | Flat on build plate; **light axles standing on end** (bearing face down); CoPrint joiner segments flat on their large face, CoPrint arms flat on their side |
 | Perimeters | 3 |
 
 **Recommended filament**: PLA or PETG. The axle sleeve benefits from higher infill for rigidity.
