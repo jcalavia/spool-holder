@@ -16,7 +16,7 @@ designs/                 # OpenSCAD sources (one file per model/variant)
   axle_1kg_light.scad    # Thin-tube light axle (see Design Decisions)
   axle_pin.scad          # Printed retaining pin for the light axle
   triangle_clamp.scad    # One-piece support (triangle + two clamps + U-slot)
-  coprint_bar_arm.scad   # CoPrint C support (bar clamp + C wrap + joiner pad)
+  coprint_bar_arm.scad   # CoPrint C support (single variant, print twice)
   coprint_joiner.scad    # CoPrint 2-segment joiner (4 inner holes)
 stl/                     # Generated STLs (gitignored — NEVER commit)
 Makefile                 # `make all` renders every STL; `make clean` removes them
@@ -24,7 +24,7 @@ Makefile                 # `make all` renders every STL; `make clean` removes th
 ```
 
 STL naming: lowercase with underscores; parametric variants append the override value
-(e.g. `coprint_bar_arm_izquierda.stl`, `coprint_joiner_left.stl`).
+(e.g. `coprint_bar_arm.stl`, `coprint_joiner_left.stl`).
 
 ## Design Decisions (read before changing geometry)
 

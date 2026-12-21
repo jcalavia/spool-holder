@@ -13,8 +13,7 @@ This repo generates the spool-holder parts and the CoPrint KCM 8-color mount. Th
 | Axle (1 kg light) | `designs/axle_1kg_light.scad` | Thin-tube middle + solid pin lands (92 mm total) for pins fully outboard of a 65 mm spool. **Print standing on end** (bearing face down) |
 | Axle pin (pasador) | `designs/axle_pin.scad` | Tiny 2.8 mm shaft + 6 mm head for the 3.2 mm axle holes (0.4 clearance). Fragile — print lying flat, no supports, print spares. Two per light axle, friction fit; scale shaft ±1 % in slicer if loose/tight |
 | Integrated support | `designs/triangle_clamp.scad` | One-piece triangle + two clamps, open-top U-slot (110 mm mount height), angled M3 cone-point rod-lock on both faces (presses rod down into seat). Single variant — print twice. |
-| CoPrint C support (left) | `designs/coprint_bar_arm.scad` | `lado_tuerca="izquierda"`; 19.2 mm bar clamp + C support (30° sloped down-leg) wrapping the carriage + joiner pad |
-| CoPrint C support (right) | `designs/coprint_bar_arm.scad` | `lado_tuerca="derecha"`; second C support for the other bar clamp |
+| CoPrint C support | `designs/coprint_bar_arm.scad` | Single variant (print twice); 19.2 mm bar clamp + C support (30° sloped down-leg) wrapping the carriage, pad bolts the outer mounting column |
 | CoPrint joiner (left) | `designs/coprint_joiner.scad` | `segment="left"`; bolts block 1's two inner M3 holes |
 | CoPrint joiner (right) | `designs/coprint_joiner.scad` | `segment="right"`; bolts block 2's two inner M3 holes |
 
@@ -27,7 +26,7 @@ The CoPrint mount carries two CoPrint 4-extruder holder blocks side-by-side (8-c
 Hardware: M3x20–25 for each bar clamp, M3x10–12 for each block-to-joiner mounting hole (2 per block) and each C-support pad-to-carriage hole, M3x12 for the joiner joint; M3 nuts throughout. Print in PETG (creep resistance under the ~2–3 kg extruder load).
 
 Assembly:
-1. Print one left and one right `coprint_bar_arm` (C support); print the two `coprint_joiner` segments.
+1. Print two `coprint_bar_arm` (C support, single variant); print the two `coprint_joiner` segments.
 2. Bolt the joiner segments together at the dovetail joint with M3 hardware; the joint crosses the gap between the two holder blocks.
 3. Bolt each holder block to the joiner using its 2 inner M3 holes (Z=5 and Z=25). The outer holes stay clear for the C supports.
 4. Clamp both C supports to the 19.2 mm bar and bolt each pad to its block's outer M3 column (Z=5,25).

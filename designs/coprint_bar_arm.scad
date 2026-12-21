@@ -31,7 +31,8 @@ $fn = 120;
 // CONFIGURACIÓN
 // =====================================================
 
-// "derecha" o "izquierda" (nut-capture side, same convention as clamp.scad)
+// Single variant (izquierda hardware), printed twice — like triangle_clamp.scad.
+// No left/right: the two C supports are identical, placed at the two outer columns.
 lado_tuerca = "izquierda";
 
 // offset_front (bar front surface -> holder back-flange mounting face) is
