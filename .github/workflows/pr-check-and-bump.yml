@@ -1,0 +1,20 @@
+name: PR Check and Auto-Bump
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+jobs:
+  pr-check-and-bump:
+    uses: calavia-org/workflows-lib/.github/workflows/reusable-version-bump.yml@v0
+    with:
+      allowed-branch-pattern: "^(major|feat|fix|chore|docs|refactor|test|style|perf|ci|dependabot)/.+"
+      allowed-target-branches: "main,release/*"
+      version-file: VERSION
+      base-version-source: file
+      fail-on-invalid-branch: true
+      require-conventional-commits: true
+    secrets:
+      # Fine-grained PAT (contents: read/write on this repo) so the auto-bump
+      # push does not re-trigger pull_request runs. See workflows-lib reusable-version-bump.
+      github-token: ${{ secrets.AUTO_BUMP_TOKEN }}
