@@ -22,11 +22,10 @@ STLS := \
 STLS += \
 	$(STL_DIR)/triangle_clamp.stl
 
-# CoPrint KCM 8-color bar mount: 1 C support (print twice) + 2 joiner segments.
+# CoPrint KCM 8-color bar mount: 1 C support (print twice) + 1 joiner.
 STLS += \
 	$(STL_DIR)/coprint_bar_arm.stl \
-	$(STL_DIR)/coprint_joiner_left.stl \
-	$(STL_DIR)/coprint_joiner_right.stl
+	$(STL_DIR)/coprint_joiner.stl
 
 .PHONY: all clean
 
@@ -48,13 +47,9 @@ $(STL_DIR)/coprint_bar_arm.stl: designs/coprint_bar_arm.scad
 	@mkdir -p $(STL_DIR)
 	$(OPENSCAD) -o "$@" "$<"
 
-$(STL_DIR)/coprint_joiner_left.stl: designs/coprint_joiner.scad
+$(STL_DIR)/coprint_joiner.stl: designs/coprint_joiner.scad
 	@mkdir -p $(STL_DIR)
-	$(OPENSCAD) -o "$@" -D 'segment="left"' "$<"
-
-$(STL_DIR)/coprint_joiner_right.stl: designs/coprint_joiner.scad
-	@mkdir -p $(STL_DIR)
-	$(OPENSCAD) -o "$@" -D 'segment="right"' "$<"
+	$(OPENSCAD) -o "$@" "$<"
 
 clean:
 	rm -rf $(STL_DIR) dist/

@@ -17,14 +17,14 @@ designs/                 # OpenSCAD sources (one file per model/variant)
   axle_pin.scad          # Printed retaining pin for the light axle
   triangle_clamp.scad    # One-piece support (triangle + two clamps + U-slot)
   coprint_bar_arm.scad   # CoPrint C support (single variant, print twice)
-  coprint_joiner.scad    # CoPrint 2-segment joiner (4 inner holes)
+  coprint_joiner.scad    # CoPrint joiner (single plate, 4 inner holes)
 stl/                     # Generated STLs (gitignored — NEVER commit)
 Makefile                 # `make all` renders every STL; `make clean` removes them
 .github/workflows/render.yml  # CI renders STLs on pushes touching designs/*.scad
 ```
 
 STL naming: lowercase with underscores; parametric variants append the override value
-(e.g. `coprint_bar_arm.stl`, `coprint_joiner_left.stl`).
+(e.g. `coprint_bar_arm.stl`, `coprint_joiner.stl`).
 
 ## Design Decisions (read before changing geometry)
 
@@ -104,7 +104,7 @@ STL naming: lowercase with underscores; parametric variants append the override 
 - Each C support = bar clamp + 30° sloped down-leg (parameter `slope_deg`, >= 30) + bottom wall + front leg + a vertical back-leg / diagonal brace triangulating the back corner. The brace lands BEHIND the carriage (never crossing it); the bar-facing carriage side stays open for cables.
 - Mount pattern source: measured from `4x-cx1holder.stl`; per block 3 columns X=[66.427,132.827,199.227] mm, 2 rows Z=[5,25] mm (6 M3 holes/block). The two **outer** columns (block1 X=66.427, block2 X=467.881 global) bolt the C-support pads; the four **inner** columns (global X=[132.827,199.227,335.081,401.481]) bolt the joiner.
 - `offset_front` (bar front surface -> holder back-flange mounting face) is DERIVED from `slope_deg` + `carriage_depth` (~88 mm at defaults); it is no longer a fixed 60 mm datum.
-- The joiner spans the four inner columns (global X 132.827..401.481) and is split into `left|right` (each ~134 mm, bed-safe); the dovetail joint crosses the 3 mm gap between blocks. Keep joints printable (`joint_tol` 0.2–0.3 mm, trapezoid/dovetail tongue, no supports).
+- The joiner is a single plate spanning the four inner columns (global X 132.827..401.481, 278.7 mm with margin) — it fits the 300 mm bed, so no split is needed. Print flat, no supports.
 - Maker-facing parts/assembly/hardware notes live in README.md (see its Print Settings); do not duplicate them here.
 
 ## Working Rules for Agents
