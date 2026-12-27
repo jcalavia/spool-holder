@@ -16,8 +16,8 @@ designs/                 # OpenSCAD sources (one file per model/variant)
   axle_1kg_light.scad    # Thin-tube light axle (see Design Decisions)
   axle_pin.scad          # Printed retaining pin for the light axle
   triangle_clamp.scad    # One-piece support (triangle + two clamps + U-slot)
-  coprint_bar_arm.scad   # CoPrint C support (single variant, print twice)
-  coprint_joiner.scad    # CoPrint joiner (single plate, 4 inner holes)
+  coprint_bar_arm.scad   # CoPrint C support (single variant, print 4x)
+  coprint_joiner.scad    # CoPrint joiner (thick, 2 center holes + 2 pad recesses)
 stl/                     # Generated STLs (gitignored — NEVER commit)
 Makefile                 # `make all` renders every STL; `make clean` removes them
 .github/workflows/render.yml  # CI renders STLs on pushes touching designs/*.scad
@@ -102,9 +102,9 @@ STL naming: lowercase with underscores; parametric variants append the override 
 - Two holder blocks are side-by-side along global X with `block_gap = 3` mm; total span 534.308 mm.
 - Carriage (holder block) size from `4x-cx1holder.stl`: depth (Y) 50.3 mm, height (Z) 37.5 mm. The C support wraps the carriage on the OUTSIDE; the 19.2 mm bar is aligned with the carriage TOP (bar center = carriage top).
 - Each C support = bar clamp + 30° sloped down-leg (parameter `slope_deg`, >= 30) + bottom wall + front leg + a vertical back-leg / diagonal brace triangulating the back corner. The brace lands BEHIND the carriage (never crossing it); the bar-facing carriage side stays open for cables.
-- Mount pattern source: measured from `4x-cx1holder.stl`; per block 3 columns X=[66.427,132.827,199.227] mm, 2 rows Z=[5,25] mm (6 M3 holes/block). The two **outer** columns (block1 X=66.427, block2 X=467.881 global) bolt the C-support pads; the four **inner** columns (global X=[132.827,199.227,335.081,401.481]) bolt the joiner.
-- `offset_front` (bar front surface -> holder back-flange mounting face) is DERIVED from `slope_deg` + `carriage_depth` (~88 mm at defaults); it is no longer a fixed 60 mm datum.
-- The joiner is a single plate spanning the four inner columns (global X 132.827..401.481, 278.7 mm with margin) — it fits the 300 mm bed, so no split is needed. Print flat, no supports.
+- Mount pattern source: measured from `4x-cx1holder.stl`; per block 3 columns X=[66.427,132.827,199.227] mm, 2 rows Z=[5,25] mm (6 M3 holes/block). The four **non-center** columns (global X=[66.427,199.227,335.081,467.881]) bolt the four C-support pads; the two **center** columns (global X=[132.827,401.481]) bolt the joiner.
+- `offset_front` (bar front surface -> holder mounting face) is a PARAMETER (default 110 mm; range 85..110) that sets the forward reach and clears the extruder parts; it was originally a fixed 60 mm datum.
+- The joiner is a thick (12 mm) single plate spanning the two center columns (global X 132.827..401.481, 278.7 mm with margin) — it fits the 300 mm bed. It bolts the 2 center holes and has 6 mm-deep recesses for the 2 inner arm pads (X=199.227/335.081). Print flat, no supports.
 - Maker-facing parts/assembly/hardware notes live in README.md (see its Print Settings); do not duplicate them here.
 
 ## Working Rules for Agents
