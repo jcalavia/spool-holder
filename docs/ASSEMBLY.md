@@ -17,7 +17,19 @@ The mount carries two CoPrint 4-extruder holder blocks (8-color KCM) on a 19.2 m
 4. **Joiner** (green, 12 mm thick) — bolts the 2 center mounting holes and covers the 2 inner arm pads with recesses.
 5. **C support pads** (4) — bolt the carriage's non-center mounting columns.
 
-## Views
+## Hole assignment (front view)
+
+The carriage has 6 M3 holes per block (3 columns × 2 rows). The **4 C-support pads** bolt the 4 non-center columns; the **joiner** bolts the 2 center columns.
+
+![Hole assignment](images/coprint_holes_front.png)
+
+## Layering (side view)
+
+Back → front: bar → C support → carriage → arm pad → thick joiner (outer).
+
+![Layering](images/coprint_layering_side.png)
+
+## Assembly views
 
 ![Front](images/coprint_assembly_front.png)
 
