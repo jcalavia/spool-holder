@@ -117,9 +117,14 @@ wall_t = 8;                // mm, bottom-wall thickness (Z) and down-leg depth (
 arm_w = 20;                // mm, X width of the C legs/wall/brace (was 20 in old arm)
 carriage_clear = 2;        // mm, clearance between carriage box and C inner faces
 
-// down-leg / brace cross-section thicknesses (Y)
+// Horizontal (X-Y) triangular gussets flaring the bottom wall from arm_w to
+// pad_w at the pad junction. Stays within the bottom wall's Z height — no
+// added vertical height, carriage cavity untouched.
+pad_gusset_len = 30;       // mm, Y length of the horizontal pad gussets
+
+// down-leg / back wall cross-section thicknesses (Y)
 leg_t = 6;                 // mm, down-leg Y thickness (main back member)
-brace_t = 2;               // mm, diagonal brace Y thickness (triangulating strut)
+brace_t = 6;               // mm, vertical back-wall Y thickness (matches leg_t)
 
 // =====================================================
 // DERIVED C GEOMETRY
@@ -139,8 +144,8 @@ clamp_bottom_z = bar_z - clamp_r;               // 19.75
 leg_drop = clamp_bottom_z;                      // 19.75
 leg_land_y = leg_drop / tan(slope_deg);         // 34.2 at 30 deg
 
-// Vertical back leg lands straight down at y=0 (triangle's third side).
-brace_land_y = 0;
+// Vertical back wall center Y so its back face is flush with bottom_back_y (=0).
+brace_land_y = brace_t/2;
 
 // Carriage box hosted INSIDE the C, in FRONT of the down-leg. Its position is
 // DERIVED from offset_front: the pad end is at bar_front_y + offset_front, and
@@ -274,16 +279,30 @@ module c_solid() {
     // down-leg: clamp bottom -> bottom wall back, sloped down-forward
     sloped_beam(0, clamp_bottom_z, leg_land_y, 0, leg_t, arm_w);
 
-    // diagonal triangular brace: clamp bottom -> bottom wall, behind carriage
-    sloped_beam(0, clamp_bottom_z, brace_land_y, 0, brace_t, arm_w);
+    // back wall / brace: flush with bottom wall back face and underside,
+    // clamp bottom -> bottom wall, behind carriage
+    sloped_beam(brace_land_y, clamp_bottom_z,
+                brace_land_y, -wall_t + brace_t/2, brace_t, arm_w);
 
     // bottom wall under the carriage
     translate([-arm_w/2, bottom_back_y, -wall_t])
         cube([arm_w, bottom_front_y - bottom_back_y, wall_t]);
 
-    // front leg: bottom wall up to the pad (sits behind the pad, fuses both)
-    translate([-arm_w/2, bottom_front_y, -wall_t])
-        cube([arm_w, pad_t, wall_t]);
+    // front leg: full pad-width base under the pad (fuses bottom wall and pad)
+    translate([-pad_w/2, bottom_front_y, -wall_t])
+        cube([pad_w, pad_t, wall_t]);
+
+    // horizontal triangular gussets: flare bottom wall from arm_w to pad_w
+    // (X-Y plane only, within the bottom wall's Z height)
+    for (s = [-1, 1]) {
+        translate([0, 0, -wall_t])
+            linear_extrude(height = wall_t)
+                polygon([
+                    [s*arm_w/2, bottom_front_y - pad_gusset_len],
+                    [s*arm_w/2, bottom_front_y],
+                    [s*pad_w/2, bottom_front_y]
+                ]);
+    }
 }
 
 // =====================================================
