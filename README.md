@@ -14,11 +14,11 @@ This repo generates the spool-holder parts and the CoPrint KCM 8-color mount. Th
 | Axle pin (pasador) | `designs/axle_pin.scad` | Tiny 2.8 mm shaft + 6 mm head for the 3.2 mm axle holes (0.4 clearance). Fragile — print lying flat, no supports, print spares. Two per light axle, friction fit; scale shaft ±1 % in slicer if loose/tight |
 | Integrated support | `designs/triangle_clamp.scad` | One-piece triangle + two clamps, open-top U-slot (110 mm mount height), angled M3 cone-point rod-lock on both faces (presses rod down into seat). Single variant — print twice. |
 | CoPrint C support | `designs/coprint_bar_arm.scad` | Single variant (print 4×); 19.2 mm bar clamp + C support (30° sloped down-leg) wrapping the carriage, pad bolts a non-center mounting column |
-| CoPrint joiner | `designs/coprint_joiner.scad` | Thick (12 mm) plate (278.7 mm) bolting the 2 center M3 holes; recesses for the 2 inner arm pads |
+| CoPrint joiner | `designs/coprint_joiner.scad` | Thick (12 mm) plate (278.7 mm) bolting the 2 center M3 holes and the 2 inner arm pads (recesses + through-holes) |
 
 ### CoPrint KCM 8-color mount
 
-The CoPrint mount carries two CoPrint 4-extruder holder blocks side-by-side (8-color KCM) via four C-shaped supports and a single thick joiner. The four C supports clamp the 19.2 mm bottom-front extrusion, wrap the extruder carriage, and bolt the carriage's four **non-center** mounting columns (X=66.4/199.2/335.0/467.9); the joiner bolts the two **center** holes (X=132.8/401.5) and covers the two inner arm pads with recesses. The 19.2 mm bar is aligned with the **top** of the carriage. Each C support drops from the clamp on a **30° sloped down-leg** (parameter `slope_deg`), runs under the carriage, and rises at the front to its pad. The holder front/assembly/bore face stays clear; the bar-facing side stays open for cables.
+The CoPrint mount carries two CoPrint 4-extruder holder blocks side-by-side (8-color KCM) via four C-shaped supports and a single thick joiner. The four C supports clamp the 19.2 mm bottom-front extrusion, wrap the extruder carriage, and bolt the carriage's four **non-center** mounting columns (X=66.4/199.2/335.0/467.9); the joiner bolts the two **center** holes (X=132.8/401.5) and holds the two inner arm pads (recesses + through-holes). The 19.2 mm bar is aligned with the **top** of the carriage. Each C support drops from the clamp on a **30° sloped down-leg** (parameter `slope_deg`), runs under the carriage, and rises at the front to its pad. The holder front/assembly/bore face stays clear; the bar-facing side stays open for cables.
 
 `offset_front` (bar front surface → holder mounting face) is a **parameter** (default 110 mm; range 85–110) to clear the extruder parts.
 
@@ -27,7 +27,7 @@ Hardware: M3x20–25 for each bar clamp, M3x10–12 for each C-support pad-to-ca
 Assembly:
 1. Print four `coprint_bar_arm` (C support, single variant); print one `coprint_joiner`.
 2. Clamp the four C supports to the 19.2 mm bar and bolt each pad to a non-center M3 column (X=66.4/199.2/335.0/467.9, Z=5,25).
-3. Bolt the joiner to the two center M3 columns (X=132.8/401.5, Z=5,25); its recesses sit over the two inner arm pads.
+3. Bolt the joiner to the two center M3 columns (X=132.8/401.5, Z=5,25) and through the two inner arm pads (X=199.2/335.0, Z=5,25); its recesses sit over those pads.
 
 > **For contributors**: design decisions, invariants, and the verification workflow live in [`AGENTS.md`](AGENTS.md).
 

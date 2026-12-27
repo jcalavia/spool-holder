@@ -1,6 +1,6 @@
 // coprint_joiner.scad
 // CoPrint KCM8 joiner: a thick (12 mm) OUTER plate bolting the 2 CENTER carriage
-// holes and covering the 2 INNER arm pads (through-slots let the pads pass).
+// holes AND the 2 INNER arm pads (through-holes + recesses hold the C arms too).
 //
 // Carriage (4x-cx1holder.stl) mounting face, 3 columns/block, 2 rows:
 //   block-local X=[66.427, 132.827, 199.227], Z=[5,25].
@@ -90,6 +90,12 @@ difference() {
     // recesses for the 2 inner arm pads
     for (x = slot_xs)
         pad_pocket(x);
+
+    // through-holes so the joiner also bolts the 2 inner C arms (through the
+    // outer face + the pad into the carriage)
+    for (x = slot_xs)
+        for (z = hole_zs)
+            m3_hole_y(x, z);
 }
 
 echo("joiner span X=[", joiner_x0, ",", joiner_x1, "] len=", joiner_x1 - joiner_x0);

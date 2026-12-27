@@ -104,7 +104,7 @@ STL naming: lowercase with underscores; parametric variants append the override 
 - Each C support = bar clamp + 30° sloped down-leg (parameter `slope_deg`, >= 30) + bottom wall + front leg + a vertical back-leg / diagonal brace triangulating the back corner. The brace lands BEHIND the carriage (never crossing it); the bar-facing carriage side stays open for cables.
 - Mount pattern source: measured from `4x-cx1holder.stl`; per block 3 columns X=[66.427,132.827,199.227] mm, 2 rows Z=[5,25] mm (6 M3 holes/block). The four **non-center** columns (global X=[66.427,199.227,335.081,467.881]) bolt the four C-support pads; the two **center** columns (global X=[132.827,401.481]) bolt the joiner.
 - `offset_front` (bar front surface -> holder mounting face) is a PARAMETER (default 110 mm; range 85..110) that sets the forward reach and clears the extruder parts; it was originally a fixed 60 mm datum.
-- The joiner is a thick (12 mm) single plate spanning the two center columns (global X 132.827..401.481, 278.7 mm with margin) — it fits the 300 mm bed. It bolts the 2 center holes and has 6 mm-deep recesses for the 2 inner arm pads (X=199.227/335.081). Print flat, no supports.
+- The joiner is a thick (12 mm) single plate spanning the two center columns (global X 132.827..401.481, 278.7 mm with margin) — it fits the 300 mm bed. It bolts the 2 center holes and the 2 inner arm pads (X=199.227/335.081) via through-holes, with 6 mm-deep recesses for those pads. Print flat, no supports.
 - Maker-facing parts/assembly/hardware notes live in README.md (see its Print Settings); do not duplicate them here.
 
 ## Working Rules for Agents

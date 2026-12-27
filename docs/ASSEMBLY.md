@@ -14,7 +14,7 @@ The mount carries two CoPrint 4-extruder holder blocks (8-color KCM) on a 19.2 m
 1. **19.2 mm bar** (silver) — top, back, aligned with the carriage top.
 2. **C support** (blue) — clamps the bar, drops on a 30° sloped down-leg, wraps under the carriage, rises at the front.
 3. **Carriage** (orange, `4x-cx1holder.stl`) — clear/assembly face toward the bar.
-4. **Joiner** (green, 12 mm thick) — bolts the 2 center mounting holes and covers the 2 inner arm pads with recesses.
+4. **Joiner** (green, 12 mm thick) — bolts the 2 center mounting holes and the 2 inner arm pads (recesses + through-holes).
 5. **C support pads** (4) — bolt the carriage's non-center mounting columns.
 
 ## Hole assignment (front view)
