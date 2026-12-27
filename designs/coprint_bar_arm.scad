@@ -108,6 +108,11 @@ slope_deg = 30;            // deg, >= 30
 carriage_depth = 50.3;     // mm, carriage Y extent (4x-cx1holder.stl Y=50.3)
 carriage_height = 37.5;    // mm, carriage Z extent (4x-cx1holder.stl Z=37.5)
 
+// Forward reach from the bar front surface to the pad end (mm). User range
+// 85..110: extend to clear the extruder parts and stiffen the arm. Minimum
+// ~86 mm so the carriage clears the 30-deg down-leg.
+offset_front = 110;
+
 wall_t = 8;                // mm, bottom-wall thickness (Z) and down-leg depth (Y)
 arm_w = 20;                // mm, X width of the C legs/wall/brace (was 20 in old arm)
 carriage_clear = 2;        // mm, clearance between carriage box and C inner faces
@@ -137,24 +142,20 @@ leg_land_y = leg_drop / tan(slope_deg);         // 34.2 at 30 deg
 // Vertical back leg lands straight down at y=0 (triangle's third side).
 brace_land_y = 0;
 
-// Carriage box hosted INSIDE the C, in FRONT of the down-leg (never crossed);
-// must also clear the clamp front face (clamp_r).
-carriage_back_y  = max(clamp_r, leg_land_y) + leg_t/2 + carriage_clear;  // 39.2
-carriage_front_y = carriage_back_y + carriage_depth;                     // 89.5
+// Carriage box hosted INSIDE the C, in FRONT of the down-leg. Its position is
+// DERIVED from offset_front: the pad end is at bar_front_y + offset_front, and
+// the pad bolts the carriage front (mounting face).
+arm_end_y  = bar_front_y + offset_front;               // 119.75
+pad_back_y = arm_end_y - pad_t;                        // 113.75
+carriage_front_y = pad_back_y;                         // 113.75 (mounting face)
+carriage_back_y  = carriage_front_y - carriage_depth;  // 63.45
 carriage_bottom_z = 0;                                   // sits on the bottom wall
 carriage_top_z    = carriage_bottom_z + carriage_height; // 37.5
 
 // Bottom wall spans from under the clamp to the carriage front (mounting face).
 bottom_back_y  = 0;
-bottom_front_y = carriage_front_y;                     // 89.5 (carriage front = mounting face)
+bottom_front_y = carriage_front_y;                     // 113.75
 
-// Pad: bolts the carriage's OUTER mounting column directly. The joiner bolts the
-// inner columns; both sit on the mounting face side by side in X.
-pad_back_y = bottom_front_y;                           // 89.5
-arm_end_y  = pad_back_y + pad_t;                       // 95.5
-
-// Reported: distance from bar front surface to holder back-flange mounting face.
-offset_front = arm_end_y - bar_front_y;                // ~87.8 (was fixed 60)
 leg_angle = atan(leg_drop / leg_land_y);               // == slope_deg
 
 // =====================================================
